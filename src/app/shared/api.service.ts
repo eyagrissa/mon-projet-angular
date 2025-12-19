@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { Produit } from './produit.model';
 
 @Injectable({
@@ -10,27 +10,27 @@ export class ApiService {
   
   constructor(private http: HttpClient) { }
 
-  postProduit(data: Produit) {
-    return this.http.post<any>("http://localhost:3000/produits", data).pipe(map((res: any) => {
-      return res;
-    }))
+  postProduit(data: Produit): Observable<Produit> {
+    return this.http.post<Produit>("http://localhost:3000/produits", data).pipe(
+      map((res: Produit) => res)
+    );
   }
 
-  getAllProduits() {
-    return this.http.get<any>("http://localhost:3000/produits").pipe(map(res => <any>res));
+  getAllProduits(): Observable<Produit[]> {
+    return this.http.get<Produit[]>("http://localhost:3000/produits").pipe(
+      map(res => res as Produit[])
+    );
   }
 
-  deleteProduit(id: string) {
-    return this.http.delete<any>("http://localhost:3000/produits/" + id)
-      .pipe(map((res: any) => {
-        return res;
-      }))
+  deleteProduit(id: string): Observable<any> {
+    return this.http.delete<any>("http://localhost:3000/produits/" + id).pipe(
+      map((res: any) => res)
+    );
   }
 
-  updateProduit(data: Produit, id: string) {
-    return this.http.put<any>("http://localhost:3000/produits/" + id, data)
-      .pipe(map((res: any) => {
-        return res;
-      }))
+  updateProduit(data: Produit, id: string): Observable<Produit> {
+    return this.http.put<Produit>("http://localhost:3000/produits/" + id, data).pipe(
+      map((res: Produit) => res)
+    );
   }
 }

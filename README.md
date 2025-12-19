@@ -1,14 +1,62 @@
-# GlamByMe
+# GlamByMe 💄
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+A beautiful Angular application for managing beauty products (GlamByMe).
 
-## Development server
+## Prerequisites
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Node.js (v18 or higher)
+- npm (v9 or higher)
+- Angular CLI 17.3.17
 
-## Code scaffolding
+## Installation
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+1. Install dependencies:
+```bash
+npm install
+```
+
+## Running the Application
+
+### Step 1: Start the JSON Server (Backend API)
+
+In one terminal window, start the JSON server:
+```bash
+npm run server
+```
+
+This will start the JSON server on `http://localhost:3000` using the `db.json` file.
+
+### Step 2: Start the Angular Development Server
+
+In another terminal window, start the Angular application:
+```bash
+npm start
+```
+
+Or:
+```bash
+ng serve
+```
+
+Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+
+## Features
+
+- ✅ View all products in a beautiful grid layout
+- ✅ Add new products
+- ✅ Edit existing products
+- ✅ Delete products
+- ✅ Search products by name, category, or brand
+- ✅ Responsive design with Bootstrap 5
+
+## Project Structure
+
+- `src/app/ajout-produit/` - Component for adding new products
+- `src/app/gestion-produits/` - Component for managing products (CRUD operations)
+- `src/app/shared/` - Shared services and models
+  - `api.service.ts` - HTTP service for API calls
+  - `produit.model.ts` - Product model definition
+- `db.json` - JSON database file for json-server
 
 ## Build
 
@@ -17,10 +65,6 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
 
 ## Further help
 

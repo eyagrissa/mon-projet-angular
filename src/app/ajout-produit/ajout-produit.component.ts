@@ -47,14 +47,14 @@ gameForm!: FormGroup;
     this.produitModelObj.currency = this.gameForm.value.currency;
     this.produitModelObj.stock = Number(this.gameForm.value.stock);
     this.produitModelObj.category = this.gameForm.value.category;
-    this.produitModelObj.images = this.gameForm.value.images;
+    this.produitModelObj.images = this.gameForm.value.images ? [this.gameForm.value.images] : [];
 
     this.api.postProduit(this.produitModelObj).subscribe(res => {
       console.log(res);
-      alert("Game added successfully");
+      alert("Produit ajouté avec succès! 💄");
       this.gameForm.reset();
     }, err => {
-      alert("Something went wrong");
+      alert("Erreur lors de l'ajout");
     });
   });
 }}

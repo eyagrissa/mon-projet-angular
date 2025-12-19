@@ -1,4 +1,3 @@
-import { HttpClientModule } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ApiService } from '../shared/api.service';
@@ -8,10 +7,9 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-gestion-produits',
   standalone: true,
-  imports: [ReactiveFormsModule, HttpClientModule, CommonModule, FormsModule],
+  imports: [ReactiveFormsModule, CommonModule, FormsModule],
   templateUrl: './gestion-produits.component.html',
-  styleUrl: './gestion-produits.component.css',
-  providers: [ApiService]
+  styleUrl: './gestion-produits.component.css'
 })
 export class GestionProduitsComponent implements OnInit {
   formValue !: FormGroup;
@@ -92,7 +90,7 @@ export class GestionProduitsComponent implements OnInit {
     this.formValue.controls['currency'].setValue(row.currency);
     this.formValue.controls['stock'].setValue(row.stock);
     this.formValue.controls['category'].setValue(row.category);
-    this.formValue.controls['images'].setValue(row.images[0]);
+    this.formValue.controls['images'].setValue(row.images && row.images.length > 0 ? row.images[0] : '');
     this.formValue.controls['brand'].setValue(row.brand);
     this.formValue.controls['rating'].setValue(row.rating);
   }
@@ -121,9 +119,9 @@ export class GestionProduitsComponent implements OnInit {
     const term = this.searchTerm.toLowerCase();
     this.filteredProduitData = this.produitData.filter((produit: any) => {
       return (
-        produit.name.toLowerCase().includes(term) ||
-        produit.category.toLowerCase().includes(term) ||
-        produit.brand.toLowerCase().includes(term)
+        (produit.name && produit.name.toLowerCase().includes(term)) ||
+        (produit.category && produit.category.toLowerCase().includes(term)) ||
+        (produit.brand && produit.brand.toLowerCase().includes(term))
       );
     });
   }

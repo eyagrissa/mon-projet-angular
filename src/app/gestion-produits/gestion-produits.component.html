@@ -11,7 +11,7 @@
   <div class="products-grid">
     <div class="product-card" *ngFor="let produit of filteredProduitData">
       <div class="product-image">
-        <img [src]="produit.images[0]" [alt]="produit.name">
+        <img [src]="produit.images && produit.images.length > 0 ? produit.images[0] : 'https://via.placeholder.com/300x300?text=No+Image'" [alt]="produit.name">
         <div class="product-badge">{{produit.category}}</div>
       </div>
       
