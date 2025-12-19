@@ -1,0 +1,40 @@
+{
+  "produits": [
+    {
+      "id": "1",
+      "name": "Velvet Matte Lipstick",
+      "description": "Long-lasting matte lipstick with intense color",
+      "price": 45,
+      "currency": "TND",
+      "stock": 20,
+      "category": "Lipstick",
+      "images": ["https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400"],
+      "brand": "GlamByMe",
+      "rating": 4.5
+    },
+    {
+      "id": "2",
+      "name": "Rose Gold Blush",
+      "description": "Shimmer blush for a natural glow",
+      "price": 38,
+      "currency": "TND",
+      "stock": 15,
+      "category": "Blush",
+      "images": ["https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400"],
+      "brand": "GlamByMe",
+      "rating": 5
+    },
+    {
+      "id": "3",
+      "name": "Mascara Volume XXL",
+      "description": "Dramatic volume and length",
+      "price": 52,
+      "currency": "TND",
+      "stock": 30,
+      "category": "Mascara",
+      "images": ["https://images.unsplash.com/photo-1631214524020-7e18db3a8c2c?w=400"],
+      "brand": "GlamByMe",
+      "rating": 4.8
+    }
+  ]
+}

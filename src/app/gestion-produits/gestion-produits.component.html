@@ -1,0 +1,143 @@
+ <div class="search-bar">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (keyup)="filterProduits()" 
+      placeholder="🔍 Rechercher par nom, catégorie, marque..."
+      class="search-input">
+  </div>
+
+  <!-- Grille de produits -->
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let produit of filteredProduitData">
+      <div class="product-image">
+        <img [src]="produit.images[0]" [alt]="produit.name">
+        <div class="product-badge">{{produit.category}}</div>
+      </div>
+      
+      <div class="product-info">
+        <h3>{{produit.name}}</h3>
+        <p class="brand">{{produit.brand}}</p>
+        <p class="description">{{produit.description}}</p>
+        
+        <div class="rating">
+          <span *ngFor="let star of [1,2,3,4,5]">
+            {{star <= produit.rating ? '⭐' : '☆'}}
+          </span>
+          <span class="rating-number">({{produit.rating}})</span>
+        </div>
+        
+        <div class="price-stock">
+          <span class="price">{{produit.price}} {{produit.currency}}</span>
+          <span class="stock" [class.low-stock]="produit.stock < 10">
+            📦 Stock: {{produit.stock}}
+          </span>
+        </div>
+        
+        <div class="product-actions">
+          <button class="btn-edit" data-bs-toggle="modal" data-bs-target="#produitModal" (click)="onEdit(produit)">
+            ✏️ Modifier
+          </button>
+          <button class="btn-delete" (click)="deleteProduit(produit)">
+            🗑️ Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si aucun produit -->
+  <div class="no-products" *ngIf="filteredProduitData?.length === 0">
+    <p>💄 Aucun produit trouvé</p>
+  </div>
+
+
+<!-- Modal Formulaire -->
+<div class="modal fade" id="produitModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="produitModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="produitModalLabel">
+          {{showAddButton ? '➕ Ajouter un Produit' : '✏️ Modifier le Produit'}}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body">
+        <form [formGroup]="formValue">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="name" class="form-label">Nom du Produit *</label>
+              <input type="text" class="form-control" id="name" formControlName="name" placeholder="Ex: Velvet Lipstick">
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="brand" class="form-label">Marque *</label>
+              <input type="text" class="form-control" id="brand" formControlName="brand" placeholder="Ex: GlamByMe">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description *</label>
+            <textarea class="form-control" id="description" formControlName="description" rows="3" placeholder="Description du produit..."></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="price" class="form-label">Prix *</label>
+              <input type="number" class="form-control" id="price" formControlName="price" placeholder="50">
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <label for="currency" class="form-label">Devise</label>
+              <select class="form-control" id="currency" formControlName="currency">
+                <option value="TND">TND</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <label for="stock" class="form-label">Stock *</label>
+              <input type="number" class="form-control" id="stock" formControlName="stock" placeholder="20">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="category" class="form-label">Catégorie *</label>
+              <select class="form-control" id="category" formControlName="category">
+                <option value="">-- Choisir --</option>
+                <option value="Lipstick">Lipstick</option>
+                <option value="Blush">Blush</option>
+                <option value="Mascara">Mascara</option>
+                <option value="Foundation">Foundation</option>
+                <option value="Eyeshadow">Eyeshadow</option>
+                <option value="Highlighter">Highlighter</option>
+              </select>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="rating" class="form-label">Note (0-5)</label>
+              <input type="number" class="form-control" id="rating" formControlName="rating" min="0" max="5" step="0.1" placeholder="4.5">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="images" class="form-label">URL de l'image *</label>
+            <input type="url" class="form-control" id="images" formControlName="images" placeholder="https://exemple.com/image.jpg">
+          </div>
+        </form>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+        <button type="button" class="btn btn-primary" (click)="postProduitDetails()" *ngIf="showAddButton" data-bs-dismiss="modal">
+          ➕ Ajouter
+        </button>
+        <button type="button" class="btn btn-warning" (click)="updateProduitDetails()" *ngIf="!showAddButton" data-bs-dismiss="modal">
+          ✏️ Modifier
+        </button>
+      </div>
+    </div>
+  </div>
